@@ -21,7 +21,7 @@ const WEBP_SOURCE_EXTENSIONS = new Set(["png", "jpg", "jpeg", "bmp"]);
 // Files the operating systems leave in folders, never worth uploading.
 const JUNK_FILE_NAMES = new Set([".ds_store", "thumbs.db", "desktop.ini"]);
 // The Foundry version the module was verified against (see the self-test).
-const TESTED_VERSIONS = Object.freeze({core: "14.370"});
+const TESTED_VERSIONS = Object.freeze({core: "14.371"});
 const SUPPORTED_UI_LANGUAGES = Object.freeze(["en", "de"]);
 const DEFAULT_UI_LANGUAGE = "en";
 // The Forge serves the user's Assets Library through this extra FilePicker source.
