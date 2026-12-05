@@ -129,5 +129,11 @@
   "SFC.Sample.OverwriteOne": "Frage: Datei gibt es schon",
   "SFC.Sample.OverwriteMany": "Frage: Datei gibt es schon (mehrere Dateien)",
   "SFC.Sample.NewFolder": "Frage: neuer Ordner",
-  "SFC.Sample.Audio": "Klangvorschau"
+  "SFC.Sample.Audio": "Klangvorschau",
+  "SFC.Tips.folderUpload": "Ziehe einen ganzen Ordner vom Desktop auf eine der beiden Seiten, dann landen alle Bilder darin auf einmal.",
+  "SFC.Tips.webp": "Mit dem Haken „Bilder beim Hochladen in WebP umwandeln“ unter den beiden Seiten werden hochgeladene Bilder deutlich kleiner.",
+  "SFC.Tips.grid": "Der Knopf neben der Quelle wechselt eine Seite zwischen Liste und Vorschaubildern.",
+  "SFC.Tips.path": "„Pfad“ in der unteren Leiste kopiert den Pfad der markierten Datei, fertig für jedes Bildfeld.",
+  "SFC.Tips.keys": "F5 kopiert auf die andere Seite, F7 legt einen Ordner an, Tab wechselt die Seite.",
+  "SFC.Sample.Tips": "Tipps (Wusstest du?)"
 }

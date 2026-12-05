@@ -52,8 +52,8 @@ test.after(() => {
 
 test("registers settings, menu, keybinding, and scene controls", async () => {
   await env.hooks.trigger("init");
-  // Nine settings of the module (with the WebP switch and quality) and the hidden usage consent and state.
-  assert.equal(env.state.registerCalls.length, 11);
+  // Nine settings of the module (with the WebP switch and quality), the tips switch and the hidden usage consent and state.
+  assert.equal(env.state.registerCalls.length, 12);
   // Open, self test, the window Sephral's Modules and the debug file of Sephral's modules
   assert.equal(env.state.registerMenuCalls.length, 4);
   // The window Sephral's Modules is the first entry of the settings tab

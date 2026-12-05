@@ -54,6 +54,7 @@ Opening the commander needs the Foundry permission to browse files. Copy, upload
 * `Restore last session` remembers the panel state between openings
 * `Show scene control button` toggles the scene control icon on the left side
 * `Default left source` and `Default right source` define the initial storages when no earlier session is restored
+* `Show tips (Did you know?)` shows a short tip at the top of the commander about a feature this browser has not used yet in this world, for example the folder upload or the thumbnails. `Show me` points at the control, the arrow shows the next tip, the cross hides a tip for good, `No tips` switches the line off. Personal setting, on by default. Nothing is sent anywhere
 * `Run self test` checks the file picker, every storage, the window and the clipboard. Run it after every Foundry update. When a newer Foundry than the tested one is installed, the GM gets a notice once
 * `Save debug file` (GM) saves a file for bug reports, see [Debug file](#debug-file)
 

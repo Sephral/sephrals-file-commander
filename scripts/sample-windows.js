@@ -1,4 +1,5 @@
-import {markSample, openSampleDialog, sampleActions, sampleId, closeSample} from "./samples.mjs";
+import {markSample, openSampleDialog, openSampleHtml, sampleActions, sampleId, closeSample} from "./samples.mjs";
+import {tipListHtml} from "./tips.mjs";
 
 // Sample windows of the File Commander: the real two-pane window over a made up folder tree held in memory. Nothing is
 // browsed, uploaded, created or saved (the window class checks `isSample` and `sample` before every write).
@@ -127,6 +128,10 @@ export function sampleWindows({App, localize, overwriteDialog, newFolderContent,
     },
     question("overwrite-one", localize("SFC.Sample.OverwriteOne"), dialogOf("tavern-night.webp", MAPS, false)),
     question("overwrite-many", localize("SFC.Sample.OverwriteMany"), dialogOf("tavern-night.webp", MAPS, true)),
+    {
+      id: "tips", label: localize("SFC.Sample.Tips"), group,
+      open: () => openSampleHtml({moduleId, id: "tips", title: localize("SFC.Sample.Tips"), width: 560, body: tipListHtml(moduleId)})
+    },
     question("new-folder", localize("SFC.Sample.NewFolder"), () => ({
       title: localize("SFC.Dialog.NewFolder.Title"),
       width: 400,

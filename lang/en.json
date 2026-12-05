@@ -129,5 +129,11 @@
   "SFC.Sample.OverwriteOne": "Question: file exists",
   "SFC.Sample.OverwriteMany": "Question: file exists (several files)",
   "SFC.Sample.NewFolder": "Question: new folder",
-  "SFC.Sample.Audio": "Sound preview"
+  "SFC.Sample.Audio": "Sound preview",
+  "SFC.Tips.folderUpload": "Drag a whole folder from your desktop into a pane, and all the pictures in it arrive at once.",
+  "SFC.Tips.webp": "Tick \"Convert images to WebP on upload\" below the panes, and uploaded pictures become much smaller.",
+  "SFC.Tips.grid": "The button next to the source switches a pane between the list and thumbnails.",
+  "SFC.Tips.path": "\"Path\" in the bottom bar copies the path of the selected file, ready for any image field.",
+  "SFC.Tips.keys": "F5 copies into the other pane, F7 makes a folder, Tab switches the pane.",
+  "SFC.Sample.Tips": "Tips (Did you know?)"
 }

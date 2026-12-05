@@ -1,6 +1,8 @@
 import {countFeature, markUsed, registerUsage} from "./usage.mjs";
 import {registerDebugMenu, registerDebugProvider, saveDebugFile as saveSharedDebugFile} from "./debug-file.mjs";
 import {registerHubModule} from "./hub.mjs";
+import {registerTips, renderTip, tipUsed} from "./tips.mjs";
+import {commanderTips} from "./commander-tips.js";
 import {sampleBlocked} from "./samples.mjs";
 import {sampleWindows} from "./sample-windows.js";
 
@@ -38,6 +40,7 @@ let fileCommanderApp = null;
 
 Hooks.once("init", () => {
   registerHubModule({moduleId: MODULE_ID, tested: TESTED_VERSIONS});
+  registerTips(MODULE_ID, commanderTips({canUpload: canUploadFiles}));
   game.settings.register(MODULE_ID, STATE_SETTING, {
     scope: "client",
     config: false,
@@ -368,7 +371,9 @@ class SFCSelfTestMenu extends ApplicationV2 {
 class SFCFileCommanderApp extends HandlebarsApplicationMixin(ApplicationV2) {
   // Counts a feature unless this is a sample window.
   #count(feature) {
-    if ( !this.isSample ) countFeature(MODULE_ID, feature);
+    if ( this.isSample ) return;
+    countFeature(MODULE_ID, feature);
+    tipUsed(MODULE_ID, feature);
   }
 
   #queueStateSave = foundry.utils.debounce(() => void this.#saveState(), STATE_SAVE_DELAY);
@@ -481,6 +486,7 @@ class SFCFileCommanderApp extends HandlebarsApplicationMixin(ApplicationV2) {
     super._onRender?.(context, options);
     const root = this.element;
     this.#labelSettingsButton();
+    renderTip(root.querySelector(".window-content"), MODULE_ID, {app: this});
     for ( const pane of root.querySelectorAll(".sfc-pane") ) pane.addEventListener("mousedown", event => this.#onPaneMouseDown(event));
     for ( const form of root.querySelectorAll(".sfc-path-row") ) form.addEventListener("submit", event => void this.#onPathSubmit(event));
     for ( const select of root.querySelectorAll("select[name='source']") ) select.addEventListener("change", event => void this.#onSourceChange(event));
@@ -1395,8 +1401,14 @@ class SFCFileCommanderApp extends HandlebarsApplicationMixin(ApplicationV2) {
       this.#showProgress();
     }
     if ( uploaded ) countFeature(MODULE_ID, "filesUploaded");
-    if ( folder && (uploaded || plan.dirs.length) ) countFeature(MODULE_ID, "folderUploaded");
-    if ( converted ) countFeature(MODULE_ID, "webpOnUpload");
+    if ( folder && (uploaded || plan.dirs.length) ) {
+      countFeature(MODULE_ID, "folderUploaded");
+      tipUsed(MODULE_ID, "folderUploaded");
+    }
+    if ( converted ) {
+      countFeature(MODULE_ID, "webpOnUpload");
+      tipUsed(MODULE_ID, "webpOnUpload");
+    }
 
     await this.#browsePane(side, pane.path, {keepSelection: true});
     if ( uploaded || !run.failed ) {
