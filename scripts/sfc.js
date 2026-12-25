@@ -1,6 +1,7 @@
 import {countFeature, markUsed, registerUsage} from "./usage.mjs";
 import {registerDebugMenu, registerDebugProvider, saveDebugFile as saveSharedDebugFile} from "./debug-file.mjs";
 import {registerHubModule} from "./hub.mjs";
+import {registerTools} from "./menu.mjs";
 import {registerTips, renderTip, tipUsed} from "./tips.mjs";
 import {commanderTips} from "./commander-tips.js";
 import {sampleBlocked} from "./samples.mjs";
@@ -40,6 +41,7 @@ let fileCommanderApp = null;
 
 Hooks.once("init", () => {
   registerHubModule({moduleId: MODULE_ID, tested: TESTED_VERSIONS});
+  registerTools(MODULE_ID, {tools: [{control: "fileCommander.*", title: () => localize("SFC.Controls.Menu"), category: "tech", order: 50}]});
   registerTips(MODULE_ID, commanderTips({canUpload: canUploadFiles}));
   game.settings.register(MODULE_ID, STATE_SETTING, {
     scope: "client",
